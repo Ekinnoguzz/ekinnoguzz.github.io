@@ -142,7 +142,7 @@ const OS = {
   linkEl(l, cls, size) { return el('a', { class: cls, href: l.url, target: '_blank', rel: 'noopener', onclick: () => { this.closeMenus(); this.unlock('social'); } }, ICONS.img(l.id, size), el('span', {}, l.name)); },
   buildShell() {
     const D = $('#desktop');
-    const items = [['about', 'About Me', 'system'], ['explorer', 'My Projects', 'projects', 'projects'], ['explorer', 'Games', 'games', 'games'], ['studio', 'EkAmp Studio', 'amp'], ['visual', 'Visualizer', 'vis'], ['ach', 'Achievements', 'trophy'], ['explorer', 'Recycle Bin', 'binfull', 'bin']];
+    const items = [['about', 'About Me', 'system'], ['explorer', 'My Projects', 'projects', 'projects'], ['explorer', 'Games', 'games', 'games'], ['studio', 'Eko Studio', 'amp'], ['visual', 'Visualizer', 'vis'], ['ach', 'Achievements', 'trophy'], ['explorer', 'Recycle Bin', 'binfull', 'bin']];
     const tint = ic => `--ic:url("${ICONS.url(ic)}")`;
     $('#icons').append(...items.map(([id, n, ic, arg]) => el('button', { class: 'dicon', style: tint(ic), onclick: () => { this.sound('click'); this.open(id, arg); } }, ICONS.img(ic, 42), el('span', {}, n))),
       ...DATA.links.map(l => { const a = this.linkEl(l, 'dicon link', 42); a.style.cssText = tint(l.id); return a; }));
@@ -150,7 +150,7 @@ const OS = {
     $('#startmenu').append(
       el('div', { class: 'smhead' }, el('img', { src: 'assets/ekin.jpg', alt: '' }), DATA.name),
       el('div', { class: 'smcols' },
-        el('div', {}, smi('Inkya', 'inkya', () => this.open('inkya'), 'Aim. Match. Boom.'), smi('InkBall', 'ink', () => this.open('inkball'), 'Draw. Bounce. Panic.'), smi('EkAmp Studio', 'amp', () => this.open('studio'), 'Make a beat'), smi('Visualizer', 'vis', () => this.open('visual'), 'Stare at it'), el('hr'),
+        el('div', {}, smi('Inkya', 'inkya', () => this.open('inkya'), 'Aim. Match. Boom.'), smi('InkBall', 'ink', () => this.open('inkball'), 'Draw. Bounce. Panic.'), smi('Eko Studio', 'amp', () => this.open('studio'), 'Make a beat'), smi('Visualizer', 'vis', () => this.open('visual'), 'Stare at it'), el('hr'),
           smi('Achievements', 'trophy', () => this.open('ach')), smi('Display Properties', 'display', () => this.open('display')), smi('Help from Inky', 'help', () => Eggs.inky(true))),
         el('div', {}, smi('About Me', 'user', () => this.open('about')), smi('My Projects', 'projects', () => this.open('explorer', 'projects')), smi('Games', 'games', () => this.open('explorer', 'games')), smi('My Pictures', 'pictures', () => this.open('explorer', 'pictures')), smi('My Computer', 'system', () => this.open('explorer', 'root')), el('hr'), DATA.links.map(l => this.linkEl(l, 'smi', 23)))),
       el('div', { class: 'smfoot' }, el('button', { onclick: () => location.reload() }, ICONS.img('logoff', 22), 'Log Off'), el('button', { onclick: () => this.shutdownDialog() }, ICONS.img('power', 22), 'Turn Off')));

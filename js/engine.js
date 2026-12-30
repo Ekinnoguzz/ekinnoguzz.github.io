@@ -1,4 +1,4 @@
-// EkAmp audio engine. The same graph and scheduler run live and offline (for WAV export).
+// Eko Studio audio engine. The same graph and scheduler run live and offline (for WAV export).
 const EQ_BANDS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
 const DRUMS = ['Kick', 'Snare', 'Clap', 'Hat', 'Open Hat', 'Tom', 'Rim', 'Crash'];
 const KITS = {

@@ -1,0 +1,169 @@
+/* Eko Studio skins. Colours come from SKINS in js/studio.js; shapes, textures and controls are here. */
+
+/* ---------- sliders, shared by every skin through variables ---------- */
+.win[data-skin]{--tks:6px;--tk:linear-gradient(90deg,var(--lo),var(--acc));--tkv:linear-gradient(0deg,#2fae3f,#e0cf2e 55%,#e2432a);--tkr:3px;--tkb:inset 0 0 0 1px var(--lo);--th:linear-gradient(135deg,#fff,var(--btn1) 30%,var(--btn2));--thv:var(--th);--thb:1px solid var(--lo);--thr:2px;--thw:13px;--thh:13px;--tvw:15px;--tvh:10px;--ths:none}
+.win[data-skin] .amp input[type=range]{height:max(15px,var(--thh))}
+.win[data-skin] .amp input[type=range].v{height:84px;width:max(17px,var(--tvw))}
+.win[data-skin] .amp input[type=range]::-webkit-slider-runnable-track{height:var(--tks);border:0;border-radius:var(--tkr);background:var(--tk);box-shadow:var(--tkb)}
+.win[data-skin] .amp input[type=range].v::-webkit-slider-runnable-track{height:auto;width:var(--tks);background:var(--tkv)}
+.win[data-skin] .amp input[type=range]::-webkit-slider-thumb{box-sizing:border-box;width:var(--thw);height:var(--thh);margin:calc((var(--tks) - var(--thh))/2) 0 0;border:var(--thb);border-radius:var(--thr);background:var(--th);box-shadow:var(--ths)}
+.win[data-skin] .amp input[type=range].v::-webkit-slider-thumb{width:var(--tvw);height:var(--tvh);margin:0 0 0 calc((var(--tks) - var(--tvw))/2);background:var(--thv)}
+.win[data-skin] .amp input[type=range]::-moz-range-track{height:var(--tks);border:0;border-radius:var(--tkr);background:var(--tk);box-shadow:var(--tkb)}
+.win[data-skin] .amp input[type=range].v::-moz-range-track{height:100%;width:var(--tks);background:var(--tkv)}
+.win[data-skin] .amp input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thw);height:var(--thh);border:var(--thb);border-radius:var(--thr);background:var(--th);box-shadow:var(--ths)}
+.win[data-skin] .amp input[type=range].v::-moz-range-thumb{width:var(--tvw);height:var(--tvh);background:var(--thv)}
+.win.skin.inactive .tbar b{opacity:.65}
+
+/* title bars with the name in the middle and rails either side */
+.win:is([data-skin=classic],[data-skin=chrome],[data-skin=boy]) .tbar b{display:flex;align-items:center;justify-content:center;gap:9px}
+.win:is([data-skin=classic],[data-skin=chrome],[data-skin=boy]) .tbar b:before,.win:is([data-skin=classic],[data-skin=chrome],[data-skin=boy]) .tbar b:after{content:"";flex:1;height:6px;border-radius:3px;background:var(--rail)}
+
+/* ---------- Classic: dark metal, gold rails, green lights ---------- */
+.win[data-skin=classic]{--rail:linear-gradient(180deg,#fff0b8 0 1px,#a98742 1px 2px,#1a1624 2px 4px,#f0d48c 4px 5px,#80622c 5px);--tks:7px;--tkb:inset 0 0 0 1px #0d0d18,inset 2px 2px 1px #0007;--thw:20px;--thh:13px;--tvw:15px;--tvh:14px;
+ --th:repeating-linear-gradient(90deg,transparent 0 5px,#3c4650 5px 6px,#fff 6px 7px) center/8px 7px no-repeat,linear-gradient(135deg,#f4f9fb,#9fb0bb 60%,#71818c);--thv:linear-gradient(180deg,#3c4650 0 1px,transparent 1px 3px,#3c4650 3px 4px) center/7px 4px no-repeat,linear-gradient(135deg,#f4f9fb,#9fb0bb 60%,#71818c)}
+.win[data-skin=classic] .amp input[type=range]{--tk:var(--c);--tkv:var(--c)}
+.win[data-skin=classic] .tbar{background:linear-gradient(180deg,#5b5b80,#33334e 15%,#26263a 85%,#12121d);color:#e6e8f2;letter-spacing:1px;font-family:Tahoma,Verdana,sans-serif}
+.win[data-skin=classic] .tbtn{background:linear-gradient(180deg,#ffeeb4,#a8843e);border-color:#120f08}
+.win[data-skin=classic] .amp{background:#15151f}
+.win[data-skin=classic] .mod{background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(165deg,#2b2b42,#45456a 45%,#2a2a40);border:2px solid;border-color:#6f6f93 #17172a #17172a #6f6f93;box-shadow:inset 0 0 0 1px #1d1d2e}
+.win[data-skin=classic] .mod header i{height:6px;border:0;border-radius:3px;opacity:1;background:var(--rail)}
+.win[data-skin=classic] .mod h2{font-family:Tahoma,Verdana,sans-serif;letter-spacing:1px;font-size:11px;text-shadow:0 1px #000}
+.win[data-skin=classic] .lcd,.win[data-skin=classic] .marq{background:radial-gradient(#1e2a2e 24%,transparent 26%) 0 0/3px 3px,#000}
+.win[data-skin=classic] .ab{border-color:#fff #46525c #46525c #fff;border-width:2px;padding:2px 7px;background:linear-gradient(180deg,#d6e0e6,#a3b2bc);color:#2b3842}
+.win[data-skin=classic] .ab.tr{color:#5d6f7d;font-size:15px;text-shadow:1px 1px #fff}
+.win[data-skin=classic] .ab:active{border-color:#46525c #fff #fff #46525c}
+.win[data-skin=classic] .ab.tg{padding-left:16px;position:relative}
+.win[data-skin=classic] .ab.tg:before{content:"";position:absolute;left:4px;top:4px;width:7px;height:5px;background:#33423a;box-shadow:inset 0 0 0 1px #0006}
+.win[data-skin=classic] .ab.on{background:linear-gradient(180deg,#d6e0e6,#a3b2bc);color:#101a20;text-shadow:none;border-color:#46525c #fff #fff #46525c}
+.win[data-skin=classic] .ab.tg.on:before{background:#1bea1b;box-shadow:0 0 5px #1bea1b}
+.win[data-skin=classic] .ab.tr.on{color:#0a8f18}
+.win[data-skin=classic] .ab.rec.on{color:#c01a10}.win[data-skin=classic] .ab.rec.on:before{background:#ff2a1a;box-shadow:0 0 5px red}
+.win[data-skin=classic] .ab.hot{background:linear-gradient(180deg,#ffeeb4,#cda04a);color:#33240a}
+.win[data-skin=classic] .sl2.vert span{color:#e8c878}
+
+/* ---------- Chrome: silver shell, blue glass ---------- */
+.win[data-skin=chrome]{--rail:linear-gradient(180deg,#0b1830 0 1px,#dfe7f5 1px 3px,#7f91b4 3px 5px,#0b1830 5px);--tks:6px;--tk:linear-gradient(180deg,#28324a,#8590a8);--tkv:linear-gradient(90deg,#28324a,#8590a8);--tkb:inset 0 0 0 1px #28324a,0 0 0 1px #ffffffb0;--thb:1px solid #28324a;--thr:9px;--thw:18px;--thh:13px;--tvw:15px;--tvh:15px;--th:radial-gradient(circle at 40% 25%,#fff 30%,#b9c1d0);--ths:0 1px 2px #0006;font-family:Verdana,Tahoma,sans-serif}
+.win[data-skin=chrome]{background:#24334f}
+.win[data-skin=chrome] .tbar{background:linear-gradient(180deg,#9fb0ce,#4b618c 12%,#263a62 55%,#3c5482);color:#fff;font-family:Verdana,Tahoma,sans-serif;letter-spacing:1px;text-shadow:0 1px 2px #0a1428}
+.win[data-skin=chrome] .tbtn{background:linear-gradient(180deg,#fff,#aeb8cc);border-color:#0f1c36;border-radius:4px}
+.win[data-skin=chrome] .amp{background:#59657c}
+.win[data-skin=chrome] .mod{background:linear-gradient(180deg,#fcfdfe,#d6dae3 22%,#eef0f4 55%,#a9b1c0);border:1px solid #2d3850;border-radius:11px;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 5px #6b748580}
+.win[data-skin=chrome] .mod header{padding:0 12px;margin-bottom:5px}
+.win[data-skin=chrome] .mod header i{display:none}
+.win[data-skin=chrome] .mod h2{padding:4px 18px 4px 12px;margin-left:-4px;font-family:Verdana,Tahoma,sans-serif;letter-spacing:1px;font-size:10px;background:linear-gradient(180deg,#fff,#dfe3ea);border:1px solid #6b7485;border-top:0;border-radius:0 0 14px 8px;color:#1a2438}
+.win[data-skin=chrome] .lcd,.win[data-skin=chrome] .marq,.win[data-skin=chrome] .expd{border:1px solid #0c1a3a;border-radius:8px;background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 3px),linear-gradient(180deg,#16336c,#2b54a2);box-shadow:0 0 0 2px #7f8ba3,0 0 0 3px #fff,inset 0 2px 6px #000a}
+.win[data-skin=chrome] .expd{color:#fff;margin:4px 3px 8px}.win[data-skin=chrome] .marq{border-radius:6px}
+.win[data-skin=chrome] .ab{border:1px solid #3a4660;border-radius:12px;background:linear-gradient(180deg,#fff,#d2d7e0 50%,#b4bcca 51%,#e6e9ef);color:#14203a;box-shadow:inset 0 0 0 1px #fff,0 1px 1px #0004}
+.win[data-skin=chrome] .ab.tr{width:38px;min-width:38px;height:38px;padding:0;border-radius:50%;border:4px solid #59647a;background:radial-gradient(circle at 40% 25%,#fff 25%,#b3bbc9);box-shadow:0 0 0 1px #28324a,0 0 0 2px #fff,0 2px 3px #0007;margin:0 3px;font-size:13px}
+.win[data-skin=chrome] .ab.on{background:linear-gradient(180deg,#7ea2e4,#2c55a4 50%,#1c3d7d 51%,#3f6cc0);color:#fff;border-color:#0f2350;text-shadow:none;box-shadow:inset 0 0 0 1px #a9c2f0}
+.win[data-skin=chrome] .ab.tr.on{border-color:#2c55a4}
+.win[data-skin=chrome] .ab.hot{background:linear-gradient(180deg,#ffd9a0,#f59a2c 50%,#e67a0c 51%,#ffb85c)}
+.win[data-skin=chrome] .ab.rec.on{background:linear-gradient(180deg,#f59a8c,#c02a18);color:#fff}
+.win[data-skin=chrome] :is(select,input[type=text]){border:1px solid #0c1a3a;border-radius:6px}
+.win[data-skin=chrome] .cell{border-color:#7f899c;border-radius:4px;background:linear-gradient(180deg,#fff,#cfd5df)}.win[data-skin=chrome] .cell.alt{background:linear-gradient(180deg,#dfe4ec,#aab3c3)}
+.win[data-skin=chrome] .cell.on{opacity:1;background:linear-gradient(180deg,#8fb0ec,#3a66b8 50%,#1f4590 51%,#4a78ca)}.win[data-skin=chrome] .cell.on.acc{background:linear-gradient(180deg,#ffd59a,#f59a2c 50%,#e06f05 51%,#ffb04c);box-shadow:none}
+.win[data-skin=chrome] .cell.now{border-color:#14203a}.win[data-skin=chrome] .cell.now:not(.on){background:#a9c2f0}
+.win[data-skin=chrome] :is(.strip,.clip){background:#ffffff80;border-color:#8a94a8;border-radius:8px}.win[data-skin=chrome] .strip h3{color:#1c3d7d}
+
+/* ---------- Telnet: a studio drawn in characters ---------- */
+.win[data-skin=telnet]{--tks:7px;--tk:repeating-linear-gradient(90deg,#0b9a9a 0 3px,#000 3px 5px);--tkv:repeating-linear-gradient(0deg,#0b9a9a 0 3px,#000 3px 5px);--tkr:0;--tkb:none;--thb:0;--thr:0;--thw:13px;--thh:13px;--tvw:13px;--tvh:13px;--th:linear-gradient(#ff2,#ff2) center/11px 3px no-repeat,linear-gradient(#ff2,#ff2) center/3px 11px no-repeat,#000}
+.win[data-skin=telnet],.win[data-skin=telnet] :is(button,select,input,.lab,.hint,.strip h3){font-family:Consolas,"Lucida Console","Courier New",monospace}
+.win[data-skin=telnet]{background:#000;border:1px dashed #00e5e5;border-radius:0}
+.win[data-skin=telnet] .tbar{background:#000;border-radius:0;text-shadow:none;text-transform:none;letter-spacing:1px;font:16px Consolas,"Courier New",monospace;color:#ddd}
+.win[data-skin=telnet] .tbar b{font-weight:normal;display:flex;align-items:center;gap:8px}
+.win[data-skin=telnet] .tbar b:before{content:"* telnet://";color:#ff2;margin-right:-8px}.win[data-skin=telnet] .tbar b:after{content:"";flex:1;border-top:2px dashed #00b5b5}
+.win[data-skin=telnet] .tbar img{display:none}
+.win[data-skin=telnet] .tbtn{background:none;border:0;font:bold 17px/17px Consolas,monospace;color:#fff}.win[data-skin=telnet] .tbtn i{display:none}
+.win[data-skin=telnet] .tbtn.min:before{content:"o";color:#f3f}.win[data-skin=telnet] .tbtn.max:before{content:"=";color:#99f}.win[data-skin=telnet] .tbtn.close:before{content:"x"}
+.win[data-skin=telnet] .mod{background:none;border:2px dashed #00d5d5;box-shadow:none;margin-bottom:7px}
+.win[data-skin=telnet] .mod header i{height:0;border-width:2px 0 0;border-style:dashed;border-color:#00b5b5;opacity:1}.win[data-skin=telnet] .mod header i:first-child{flex:0 0 14px}
+.win[data-skin=telnet] .mod h2{font:16px Consolas,"Courier New",monospace;letter-spacing:1px;text-transform:capitalize;color:#ddd}
+.win[data-skin=telnet] .mod-main h2,.win[data-skin=telnet] .mod h2{text-transform:lowercase}
+.win[data-skin=telnet] :is(.lcd,.marq,.roll,.eqc,.expd,.strip,.clip,.recv,.vu){border:1px dashed #00b5b5;background-color:#000}
+.win[data-skin=telnet] .marq{font:14px Consolas,"Courier New",monospace;color:#ddd;border-width:0 0 1px}
+.win[data-skin=telnet] .ab{border:0;border-radius:0;background:none;color:#8f8fff;font-size:12px;padding:3px 2px}
+.win[data-skin=telnet] .ab:nth-of-type(3n+2){color:#ff7bff}.win[data-skin=telnet] .ab:nth-of-type(3n){color:#5ff}
+.win[data-skin=telnet] .ab:before{content:"["}.win[data-skin=telnet] .ab:after{content:"]"}
+.win[data-skin=telnet] .ab:hover{background:#283c60}.win[data-skin=telnet] .ab.on{color:#2f2;text-shadow:none;background:none}.win[data-skin=telnet] .ab.on:before{content:"[*"}
+.win[data-skin=telnet] .ab.tr{font-size:17px}.win[data-skin=telnet] .ab.hot{color:#ff2;background:none}.win[data-skin=telnet] .ab.rec{color:#f44}
+.win[data-skin=telnet] .drow .dn{color:#ccc}.win[data-skin=telnet] .drow .dn:before,.win[data-skin=telnet] .drow .dn:after{content:none}
+.win[data-skin=telnet] :is(select,input[type=text]){border:1px dashed #00b5b5;color:#c3cf3a}
+.win[data-skin=telnet] .cell{border:0;background:none;color:#0b9a9a;font:bold 17px/1 Consolas,monospace}.win[data-skin=telnet] .cell:before{content:"."}.win[data-skin=telnet] .cell.alt{color:#6a4f9a}
+.win[data-skin=telnet] .cell.on{opacity:1;background:none;color:#5ff}.win[data-skin=telnet] .cell.on:before{content:"#"}.win[data-skin=telnet] .cell.on.acc{background:none;box-shadow:none;color:#ff2}.win[data-skin=telnet] .cell.on.acc:before{content:"@"}
+.win[data-skin=telnet] .cell.now,.win[data-skin=telnet] .cell.now:not(.on){background:#283c60}
+.win[data-skin=telnet] .wk{background:#000;border:1px solid #00b5b5;border-radius:0;color:#ddd}.win[data-skin=telnet] .bk{background:#0b7f7f;border-radius:0;color:#fff}.win[data-skin=telnet] :is(.wk,.bk).on{background:#ff2;color:#000}
+
+/* ---------- Inky: a white page and one very happy drop of ink ---------- */
+.win[data-skin=inky]{--tks:3px;--tk:#8f99ab;--tkv:#8f99ab;--tkb:0 0 0 1px #ffffffb0;--thb:2px solid #000;--thr:50%;--thw:15px;--thh:15px;--tvw:16px;--tvh:16px;--th:radial-gradient(circle at 35% 30%,#c3c9ff 12%,#5a66e6 45%)}
+.win[data-skin=inky]{background:#9e9e9e;padding:0 1px 1px;border-radius:0}
+.win[data-skin=inky] .tbar{margin:0 -1px;background:#fff;border:1px solid #9e9e9e;border-radius:0;color:#1c2740;text-shadow:none;text-transform:none;letter-spacing:0;font:bold 12px Tahoma,sans-serif}
+.win[data-skin=inky] .tbtn{background:#fff;border-color:#9e9e9e;border-radius:0}
+.win[data-skin=inky] .amp{background:#fff url(../assets/skins/inky.svg) center/min(96%,560px) auto no-repeat}
+.win[data-skin=inky] .mod{background:none;border:0;border-bottom:1px solid #9e9e9e;box-shadow:none}
+.win[data-skin=inky] .mod header i{display:none}.win[data-skin=inky] .mod h2{font:bold 11px Tahoma,sans-serif;letter-spacing:1px;background:#ffffffd0;padding:1px 6px;margin-left:-6px;border-radius:7px}
+.win[data-skin=inky] :is(.lcd,.marq,.recv,.eqc){background:#ffffffd9;border:1px solid;border-color:#9e9e9e #e2e2e2 #e2e2e2 #9e9e9e}
+.win[data-skin=inky] .roll{border:1px solid #9e9e9e;opacity:.9}
+.win[data-skin=inky] .ab{background:#ffffffd0;border:1px solid #9e9e9e;color:#1c2740;border-radius:3px}
+.win[data-skin=inky] .ab.tr{width:40px;min-width:40px;height:40px;padding:0;border:3px solid #000;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c3c9ff 10%,#7f8cff 30%,#5a66e6 65%);color:#fff;font-size:15px;text-shadow:0 0 2px #0e0f4a,0 1px 2px #0e0f4a}
+.win[data-skin=inky] .ab.on{background:#5a66e6;border-color:#000;color:#fff;text-shadow:none}.win[data-skin=inky] .ab.tr.on{background:#2f36b8;color:#fff}
+.win[data-skin=inky] .ab.hot{background:#000;color:#fff;border-color:#000}.win[data-skin=inky] .ab.rec.on{background:#ff8a80}
+.win[data-skin=inky] :is(.sl2 span,.hint,.lab,.row2 small,.chk){background:#ffffffc4;border-radius:5px;padding:0 3px;opacity:1}
+.win[data-skin=inky] .sl2 span:empty{display:none}
+.win[data-skin=inky] .cell{border-color:#8f99ab;border-radius:7px;background:#ffffff59}.win[data-skin=inky] .cell.alt{background:#d5d9ff59}
+.win[data-skin=inky] .cell.on{opacity:1;border-color:#000;box-shadow:0 0 0 1.500px #fff;background:radial-gradient(circle at 35% 28%,#c3c9ff 10%,#5a66e6 60%)}.win[data-skin=inky] .cell.on.acc{background:radial-gradient(circle at 35% 28%,#7f8cff 8%,#1c2088 55%)}
+.win[data-skin=inky] .cell.now{border-color:#000}.win[data-skin=inky] .cell.now:not(.on){background:#ffffffc0}
+.win[data-skin=inky] .hint{width:fit-content}
+.win[data-skin=inky] :is(.strip,.clip,.expd){background:#ffffffd0;border:1px solid #9e9e9e}.win[data-skin=inky] .strip h3{color:#1c2088}
+
+/* ---------- Eko Boy: grey plastic, green LCD, red buttons ---------- */
+.win[data-skin=boy]{--rail:linear-gradient(180deg,#8a8a8c 0 1px,#fff 1px 2px,transparent 2px 4px,#8a8a8c 4px 5px,#fff 5px);--tks:9px;--tk:linear-gradient(180deg,#9b9b9d,#c9c9cb);--tkv:linear-gradient(90deg,#9b9b9d,#c9c9cb);--tkr:0;--tkb:inset 0 0 0 1px #3c3c40,1px 1px 0 #fff;--thb:1px solid #111;--thr:1px;--thw:18px;--thh:13px;--tvw:13px;--tvh:15px;--th:linear-gradient(#17171a,#17171a) center/8px 7px no-repeat,linear-gradient(135deg,#77777b,#2b2b2f);--thv:var(--th)}
+.win[data-skin=boy]{background:#8a8a8c}
+.win[data-skin=boy] .tbar{background:linear-gradient(180deg,#f4f4f4,#cfcfd1 20%,#c2c2c4);color:#23286b;text-shadow:0 1px #fff;font:italic bold 14px Arial,Helvetica,sans-serif;letter-spacing:0}
+.win[data-skin=boy] .tbtn{background:#c9c9cb;border:1px solid;border-color:#fff #6e6e70 #6e6e70 #fff}
+.win[data-skin=boy] .amp{background:#a9a9ab}
+.win[data-skin=boy] .mod{position:relative;background:#d3d3d3;border:1px solid;border-color:#fff #6e6e70 #6e6e70 #fff;box-shadow:inset 0 0 0 1px #bbb;border-radius:5px 5px 26px 5px}
+.win[data-skin=boy] .mod header i{height:5px;border:0;opacity:1;background:var(--rail)}
+.win[data-skin=boy] .mod h2{font:italic bold 13px Arial,Helvetica,sans-serif;letter-spacing:0;color:#23286b}
+.win[data-skin=boy] .mod-main h2{font-size:0}.win[data-skin=boy] .mod-main h2:after{content:"EKO BOY";font-size:21px;letter-spacing:-.5px}
+.win[data-skin=boy] .mod-main:after{content:"";position:absolute;right:16px;bottom:9px;width:62px;height:26px;transform:skewX(-35deg);background:repeating-linear-gradient(90deg,#77777a 0 4px,#fafafa 4px 6px,transparent 6px 12px);border-radius:4px;pointer-events:none}
+.win[data-skin=boy] .lcd,.win[data-skin=boy] .eqc{border:7px solid #2d3a4c;border-radius:7px 7px 16px 7px;background:repeating-linear-gradient(90deg,#0000000a 0 1px,transparent 1px 3px),#8c9a66;box-shadow:1px 1px 0 #fff,inset 1px 2px 4px #0008}
+.win[data-skin=boy] .eqc{height:48px;border-radius:5px}
+.win[data-skin=boy] .marq{border:1px solid;border-color:#5a5a5c #fff #fff #5a5a5c;background:#c0c2b6;color:#33353a}
+.win[data-skin=boy] .ab{border:1px solid;border-color:#b8b8ba #29292c #29292c #b8b8ba;background:linear-gradient(180deg,#8a8a8d,#67676a);color:#fff;border-radius:3px;text-shadow:0 1px #0008}
+.win[data-skin=boy] .ab.tr{width:40px;min-width:40px;height:40px;padding:0;border:1px solid #4a0d14;border-radius:50%;background:radial-gradient(circle at 38% 28%,#d9727a,#a8323c 40%,#74141f);box-shadow:0 0 0 3px #bdbdbf,1px 2px 0 3px #fff,inset 0 -2px 3px #0006;margin:3px 6px 3px 4px;color:#ffdfe0}
+.win[data-skin=boy] .ab.on{background:#8c9a66;color:#1d2210;text-shadow:none;border-color:#29292c #fff #fff #29292c}
+.win[data-skin=boy] .ab.tr.on{background:radial-gradient(circle at 50% 50%,#ff8f8f,#c8303c 55%,#74141f);color:#fff}
+.win[data-skin=boy] .ab.hot{background:linear-gradient(180deg,#3d45a0,#23286b)}.win[data-skin=boy] .ab.rec.on{background:#c8303c;color:#fff}
+.win[data-skin=boy] .cell{border:1px solid;border-color:#fff #77777a #77777a #fff;background:#bdbdc0;border-radius:4px}.win[data-skin=boy] .cell.alt{background:#a3a3a7}
+.win[data-skin=boy] .cell.on{opacity:1;background:radial-gradient(circle at 38% 28%,#e59aa0,#b8505a 60%)}.win[data-skin=boy] .cell.on.acc{background:radial-gradient(circle at 38% 28%,#c8525c,#7c1420 65%);box-shadow:none}
+.win[data-skin=boy] .cell.now{border-color:#1d2210}.win[data-skin=boy] .cell.now:not(.on){background:#8c9a66}
+.win[data-skin=boy] :is(.strip,.clip,.expd){background:#c4c4c6;border:1px solid;border-color:#77777a #fff #fff #77777a}.win[data-skin=boy] .strip h3{color:#23286b}
+.win[data-skin=boy] .row2{padding-right:78px}
+
+/* ---------- Eko X: black shell, lime gel ---------- */
+.win[data-skin=xgreen]{--cut:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);--tks:15px;--tk:repeating-linear-gradient(90deg,#1c3208 0 2px,transparent 2px 4px) center/calc(100% - 16px) 3px no-repeat,linear-gradient(180deg,#b6d82a,#f4f77c 40%,#8fbc1c);--tkv:repeating-linear-gradient(0deg,#1c3208 0 2px,transparent 2px 4px) center/5px calc(100% - 14px) no-repeat,linear-gradient(90deg,#b6d82a,#f4f77c 40%,#8fbc1c);--tkr:8px;--tkb:inset 0 0 0 1px #4d7a10;--thb:1px solid #0a1405;--thr:50%;--thw:16px;--thh:16px;--tvw:16px;--tvh:16px;--th:linear-gradient(#d8f25a,#d8f25a) center/8px 2px no-repeat,radial-gradient(circle at 38% 28%,#6aa81b,#1f4a0c 60%,#0c2004)}
+.win[data-skin=xgreen]{background:#5c8a18}
+.win[data-skin=xgreen] .tbar{background:linear-gradient(180deg,#2f4d0c,#0a1204 30%,#000);color:#b9e83a;font:bold 12px Verdana,Tahoma,sans-serif;letter-spacing:4px;border-bottom:2px solid #83c820;text-shadow:0 0 6px #83c820}
+.win[data-skin=xgreen] .tbtn{background:#a5d820;border-color:#1c3208;border-radius:0}
+.win[data-skin=xgreen] .amp{background:radial-gradient(#132207 20%,transparent 22%) 0 0/5px 5px,#000}
+.win[data-skin=xgreen] .mod{position:relative;isolation:isolate;border:0;box-shadow:none;background:linear-gradient(135deg,#b6ec3a,#5c8a18 50%,#a0dc2c);clip-path:var(--cut);padding:4px 5px}
+.win[data-skin=xgreen] .mod:before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:var(--cut);background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(180deg,#14240a,#050903 40%,#0c1606)}
+.win[data-skin=xgreen] .mod header{padding:3px 14px}.win[data-skin=xgreen] .mod header i{height:0;border-width:2px 0 0;border-color:#5c8a18;opacity:1}
+.win[data-skin=xgreen] .mod h2{font:bold 11px Verdana,Tahoma,sans-serif;letter-spacing:4px;color:#b9e83a}
+.win[data-skin=xgreen] .mod-main h2{font-size:0}.win[data-skin=xgreen] .mod-main h2:after{content:"EKO X";font-size:14px;letter-spacing:6px}
+.win[data-skin=xgreen] .lcd{border:2px solid #83c820;border-radius:14px 14px 4px 4px;background:radial-gradient(circle at 50% 0,#28450d,#0a1405 70%)}
+.win[data-skin=xgreen] .marq{border:0;border-radius:11px;background:linear-gradient(180deg,#b6d82a,#f4f77c 40%,#a5d020);color:#14240a}
+.win[data-skin=xgreen] .ab{border:1px solid #1c3208;border-radius:12px;background:linear-gradient(180deg,#fbfdb0,#d8e83a 35%,#8fbc1c 75%,#c4e040);color:#0f1c05;box-shadow:0 0 0 1px #5c8a18}
+.win[data-skin=xgreen] .ab.tr{width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;margin:2px 4px;background:radial-gradient(circle at 38% 25%,#fdffc0,#d0e236 35%,#6aa81b 70%,#2f5a0c);box-shadow:0 0 0 2px #0a1405,0 0 0 3px #83c820,0 0 9px #83c82080}
+.win[data-skin=xgreen] .ab.on{background:linear-gradient(180deg,#0c1a05,#28500f);color:#c9f54a;border-color:#83c820;text-shadow:0 0 6px #83c820}
+.win[data-skin=xgreen] .ab.tr.on{background:radial-gradient(circle at 50% 40%,#fff,#c9f54a 40%,#5fae14);color:#0f1c05;text-shadow:none;box-shadow:0 0 0 2px #0a1405,0 0 0 3px #c9f54a,0 0 16px #a6f02a}
+.win[data-skin=xgreen] .ab.hot{background:linear-gradient(180deg,#fff,#eef23c 40%,#c8a80c)}.win[data-skin=xgreen] .ab.rec.on{color:#ff6a5a;text-shadow:0 0 6px red}
+.win[data-skin=xgreen] :is(select,input[type=text]){border-color:#5c8a18;border-radius:6px}
+.win[data-skin=xgreen] .cell{border-color:#3f6a12;border-radius:6px;background:#0f1c08}.win[data-skin=xgreen] .cell.alt{background:#1d3410}
+.win[data-skin=xgreen] .cell.on{opacity:1;background:radial-gradient(circle at 40% 28%,#a5d820,#3f8a12 65%)}.win[data-skin=xgreen] .cell.on.acc{background:radial-gradient(circle at 40% 28%,#fff,#eef23c 45%,#a5c81c);box-shadow:0 0 7px #d8f23a}
+.win[data-skin=xgreen] .cell.now:not(.on){background:#5c8a18}
+.win[data-skin=xgreen] :is(.strip,.clip,.expd){background:#0a1405;border-color:#5c8a18;border-radius:8px}
+
+.win[data-skin=xgreen] .eqc{border:2px solid #83c820;border-radius:4px}
+
+@media(max-width:700px){.win[data-skin] .ab.tr{flex:none}.win[data-skin=boy] .mod-main:after{display:none}.win[data-skin=boy] .row2{padding-right:0}.win[data-skin=telnet] .cell{font-size:14px}.win[data-skin=telnet] .tbar{font-size:14px}}
