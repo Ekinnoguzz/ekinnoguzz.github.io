@@ -30,7 +30,6 @@ const DATA = {
     ['martyr-orange', 'The Martyr (Orange)', .5, .585, 4 / 3],
     ['martyr-pink', 'The Martyr (Pink)', .5, .585, 4 / 3],
     ['martyr-white', 'The Martyr (White)', .5, .585, 4 / 3],
-    ['illuminarium-star', 'Illuminarium Star', .51, .43, 2560 / 2542],
     ['neanderthal', 'Neanderthal', .5, .31, 4 / 3]
   ],
   projects: [

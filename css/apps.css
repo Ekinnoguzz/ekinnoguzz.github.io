@@ -30,7 +30,7 @@
 .inky .row{display:flex;gap:5px;margin-top:8px}.inky .btn{min-width:0}.inky>button{border:0;background:none;cursor:pointer;padding:0}.inky svg{width:84px;height:84px;filter:drop-shadow(0 2px 3px #0007);animation:bob 3s ease-in-out infinite}.inky .eye{animation:blink 4.500s infinite;transform-origin:50% 42px}
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .bsod{position:fixed;inset:0;z-index:30000;background:#0000a8;color:#fff;font:15px/1.5 "Lucida Console",Consolas,monospace;padding:6vh 6vw;white-space:pre-wrap;overflow:auto;cursor:none}
-.saver{position:fixed;inset:0;z-index:25000;background:#000;cursor:none}.saver canvas{width:100%;height:100%;display:block}
+.saver{position:fixed;inset:0;z-index:25000;background:#000;cursor:none}.saver.clear{background:none}.saver canvas{width:100%;height:100%;display:block}
 .rain{position:fixed;inset:0;z-index:14000;pointer-events:none;width:100%;height:100%}
 .fog{position:fixed;inset:0;z-index:8950;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,#cfc3a8cc,#0000 50%),radial-gradient(ellipse at 80% 60%,#b9b09cd0,#0000 55%),radial-gradient(ellipse at 50% 100%,#d8cdb4,#0000 60%);background-size:180% 180%;animation:fog 14s ease-in-out forwards}
 @keyframes fog{0%{opacity:0;background-position:0 0}20%,75%{opacity:1}100%{opacity:0;background-position:100% 60%}}

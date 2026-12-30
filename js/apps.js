@@ -13,6 +13,12 @@ const ACHIEVEMENTS = [
   { id: 'inkyacombo', name: 'Domino Effect', text: 'Made a triple combo in Inkya.', icon: 'inkya' },
   { id: 'inkyagap', name: 'Thread the Needle', text: 'Cleared balls through a gap in Inkya.', icon: 'inkya' },
   { id: 'inkyaall', name: 'Child of the Sun', text: 'Finished every Inkya level.', icon: 'trophy' },
+  { id: 'mine1', name: 'Watch Your Step', text: 'Cleared a minefield.', icon: 'mines' },
+  { id: 'mineexp', name: 'Nerves of Steel', text: 'Cleared Minesweeper on Expert.', icon: 'mines' },
+  { id: 'boom', name: 'Kaboom', text: 'Found a mine the hard way.', icon: 'mines' },
+  { id: 'sol1', name: 'Full Deck', text: 'Won a game of Solitaire.', icon: 'solitaire' },
+  { id: 'solfast', name: 'Card Shark', text: 'Won Solitaire in four minutes or less.', icon: 'solitaire' },
+  { id: 'sol3', name: 'Three of a Kind', text: 'Won Solitaire drawing three cards at a time.', icon: 'solitaire' },
   { id: 'decor', name: 'Interior Designer', text: 'Changed the wallpaper.', icon: 'display' },
   { id: 'off', name: 'Touch Grass', text: 'Turned off the computer.', icon: 'power' },
   { id: 'bin', name: 'Dumpster Diver', text: 'Read something from the Recycle Bin.', icon: 'binfull', secret: 1 },
@@ -53,10 +59,11 @@ const note = (n, text, bin) => ({ n, ic: 'notepad', open: () => { OS.open('notep
 const FS = {
   root: { n: 'My Computer', ic: 'system', items: () => [
     { n: 'My Projects', ic: 'projects', go: 'projects' }, { n: 'Games', ic: 'games', go: 'games' }, { n: 'My Pictures', ic: 'pictures', go: 'pictures' }, { n: 'Recycle Bin', ic: 'binfull', go: 'bin' },
-    { n: 'About Me', ic: 'user', open: () => OS.open('about') }, note('readme.txt', 'Welcome to Ekin XP!\n\nEverything opens with one click.\n\nThings to try:\n - make a beat in Eko Studio, then turn on the live wallpaper\n - beat all ten InkBall levels\n - help Inky keep the golden skull hungry in Inkya\n - look through the Recycle Bin (nothing bad has ever come from that)\n - type the name of Ekin\'s favourite band on the desktop\n\nThere are ' + ACHIEVEMENTS.length + ' achievements. Some are secret.')] },
+    { n: 'About Me', ic: 'user', open: () => OS.open('about') }, note('readme.txt', 'Welcome to Ekin XP!\n\nEverything opens with one click.\n\nThings to try:\n - make a beat in Eko Studio, then turn on the live wallpaper\n - beat all ten InkBall levels\n - help Inky keep the golden skull hungry in Inkya\n - win at Solitaire and watch the cards jump\n - look through the Recycle Bin (nothing bad has ever come from that)\n - type the name of Ekin\'s favourite band on the desktop\n\nThere are ' + ACHIEVEMENTS.length + ' achievements. Some are secret.')] },
   projects: { n: 'My Projects', ic: 'projects', up: 'root', items: () => DATA.projects.map(p => ({ n: p.name, sub: p.kind, ic: 'folder', go: 'p:' + p.id })) },
   games: { n: 'Games', ic: 'games', up: 'root', items: () => [
-    { n: 'Inkya', sub: 'Marble shooter', ic: 'inkya', open: () => OS.open('inkya') }, { n: 'InkBall', sub: 'Ink and bouncing balls', ic: 'ink', open: () => OS.open('inkball') }] },
+    { n: 'Inkya', sub: 'Marble shooter', ic: 'inkya', open: () => OS.open('inkya') }, { n: 'InkBall', sub: 'Ink and bouncing balls', ic: 'ink', open: () => OS.open('inkball') },
+    { n: 'Minesweeper', sub: 'Mind the mines', ic: 'mines', open: () => OS.open('mines') }, { n: 'Solitaire', sub: 'The classic card game', ic: 'solitaire', open: () => OS.open('solitaire') }] },
   pictures: { n: 'My Pictures', ic: 'pictures', up: 'root', items: () => [{ n: 'ekin.jpg', ic: 'picture', open: () => OS.open('picture', ['assets/ekin-full.jpg', 'ekin.jpg']) }, { n: 'green hill.jpg', ic: 'picture', open: () => OS.open('picture', ['assets/wallpaper.jpg', 'green hill.jpg']) },
     ...DATA.photos.map(([f, n]) => ({ n: n + '.jpg', ic: 'picture', open: () => OS.open('picture', [`assets/walls/${f}.jpg`, n]) })),
     ...DATA.projects.flatMap(p => p.shots.map((s, i) => ({ n: `${p.name} ${i + 1}.${s.split('.')[1] || 'jpg'}`, ic: 'picture', open: () => OS.open('picture', [shot(s), `${p.name} ${i + 1}`]) })))] },
@@ -123,10 +130,11 @@ OS.register('display', {
   title: 'Display Properties', icon: 'display', w: 400, h: 470, fixed: true,
   build(b, win) {
     const mon = inner => el('div', { class: 'monitor' }, inner);
+    const paper = scr => { scr.style.background = OS.wall === 'live' ? 'radial-gradient(circle,#8a2be2,#050010)' : `#3a6ea5 ${OS.walls[OS.wall][1]} 0 0/cover`; if (OS.wall !== 'live') OS.placeWall(scr, 182, 120); };
     tabbed(b, [
-      ['Desktop', () => { const scr = el('div', { class: 'mscreen' }), set = () => { scr.style.background = OS.wall === 'live' ? 'radial-gradient(circle,#8a2be2,#050010)' : `#3a6ea5 ${OS.walls[OS.wall][1]} 0 0/cover`; if (OS.wall !== 'live') OS.placeWall(scr, 182, 120); }; set();
+      ['Desktop', () => { const scr = el('div', { class: 'mscreen' }), set = () => paper(scr); set();
         return [mon(scr), el('p', {}, 'Background:'), el('div', { class: 'listbox' }, Object.entries(OS.walls).map(([k, v]) => el('label', {}, el('input', { type: 'radio', name: 'wall', checked: OS.wall === k, onchange: () => { OS.setWall(k); set(); OS.unlock('decor'); } }), v[0])))]; }],
-      ['Screen Saver', () => { const cv = el('canvas', { width: 184, height: 122, class: 'mscreen' }); let kind = store.get('saver', 'mystify'), stop = Eggs.runSaver(cv, kind); const old = win.onclose; win.onclose = () => { stop(); if (old) old(); };
+      ['Screen Saver', () => { const cv = el('canvas', { width: 184, height: 122, class: 'mscreen' }); paper(cv); let kind = store.get('saver', 'bounce'), stop = Eggs.runSaver(cv, kind); const old = win.onclose; win.onclose = () => { stop(); if (old) old(); };
         return [mon(cv), el('p', {}, 'Screen saver (starts after two minutes idle):'), el('div', { style: 'display:flex;gap:6px' }, el('select', { style: 'flex:1', 'aria-label': 'Screen saver', onchange: e => { kind = e.target.value; store.set('saver', kind); stop(); stop = Eggs.runSaver(cv, kind); } }, Object.entries(Eggs.savers).map(([k, v]) => el('option', { value: k, selected: k === kind }, v.name)), el('option', { value: 'none', selected: kind === 'none' }, '(None)')), el('button', { class: 'btn', onclick: () => Eggs.saver(kind) }, 'Preview'))]; }]
     ], el('div', { class: 'wfoot' }, el('button', { class: 'btn', onclick: () => OS.close(win) }, 'OK')));
   }
