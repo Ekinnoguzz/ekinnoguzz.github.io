@@ -19,6 +19,8 @@ const ACHIEVEMENTS = [
   { id: 'sol1', name: 'Full Deck', text: 'Won a game of Solitaire.', icon: 'solitaire' },
   { id: 'solfast', name: 'Card Shark', text: 'Won Solitaire in four minutes or less.', icon: 'solitaire' },
   { id: 'sol3', name: 'Three of a Kind', text: 'Won Solitaire drawing three cards at a time.', icon: 'solitaire' },
+  { id: 'clans1', name: 'World Domination', text: 'Won a game of Clans Of Ink.', icon: 'clans' },
+  { id: 'clanslong', name: 'The Long Way Round', text: 'Won a long game of Clans Of Ink.', icon: 'clans' },
   { id: 'decor', name: 'Interior Designer', text: 'Changed the wallpaper.', icon: 'display' },
   { id: 'off', name: 'Touch Grass', text: 'Turned off the computer.', icon: 'power' },
   { id: 'bin', name: 'Dumpster Diver', text: 'Read something from the Recycle Bin.', icon: 'binfull', secret: 1 },
@@ -59,10 +61,10 @@ const note = (n, text, bin) => ({ n, ic: 'notepad', open: () => { OS.open('notep
 const FS = {
   root: { n: 'My Computer', ic: 'system', items: () => [
     { n: 'My Projects', ic: 'projects', go: 'projects' }, { n: 'Games', ic: 'games', go: 'games' }, { n: 'My Pictures', ic: 'pictures', go: 'pictures' }, { n: 'Recycle Bin', ic: 'binfull', go: 'bin' },
-    { n: 'About Me', ic: 'user', open: () => OS.open('about') }, note('readme.txt', 'Welcome to Ekin XP!\n\nEverything opens with one click.\n\nThings to try:\n - make a beat in Eko Studio, then turn on the live wallpaper\n - beat all ten InkBall levels\n - help Inky keep the golden skull hungry in Inkya\n - win at Solitaire and watch the cards jump\n - look through the Recycle Bin (nothing bad has ever come from that)\n - type the name of Ekin\'s favourite band on the desktop\n\nThere are ' + ACHIEVEMENTS.length + ' achievements. Some are secret.')] },
+    { n: 'About Me', ic: 'user', open: () => OS.open('about') }, note('readme.txt', 'Welcome to Ekin XP!\n\nEverything opens with one click.\n\nThings to try:\n - make a beat in Eko Studio, then turn on the live wallpaper\n - beat all ten InkBall levels\n - help Inky keep the golden skull hungry in Inkya\n - conquer the world in Clans Of Ink\n - win at Solitaire and watch the cards jump\n - look through the Recycle Bin (nothing bad has ever come from that)\n - type the name of Ekin\'s favourite band on the desktop\n\nThere are ' + ACHIEVEMENTS.length + ' achievements. Some are secret.')] },
   projects: { n: 'My Projects', ic: 'projects', up: 'root', items: () => DATA.projects.map(p => ({ n: p.name, sub: p.kind, ic: 'folder', go: 'p:' + p.id })) },
   games: { n: 'Games', ic: 'games', up: 'root', items: () => [
-    { n: 'Inkya', sub: 'Marble shooter', ic: 'inkya', open: () => OS.open('inkya') }, { n: 'InkBall', sub: 'Ink and bouncing balls', ic: 'ink', open: () => OS.open('inkball') },
+    { n: 'Clans Of Ink', sub: 'World conquest', ic: 'clans', open: () => OS.open('clans') }, { n: 'Inkya', sub: 'Marble shooter', ic: 'inkya', open: () => OS.open('inkya') }, { n: 'InkBall', sub: 'Ink and bouncing balls', ic: 'ink', open: () => OS.open('inkball') },
     { n: 'Minesweeper', sub: 'Mind the mines', ic: 'mines', open: () => OS.open('mines') }, { n: 'Solitaire', sub: 'The classic card game', ic: 'solitaire', open: () => OS.open('solitaire') }] },
   pictures: { n: 'My Pictures', ic: 'pictures', up: 'root', items: () => [{ n: 'ekin.jpg', ic: 'picture', open: () => OS.open('picture', ['assets/ekin-full.jpg', 'ekin.jpg']) }, { n: 'green hill.jpg', ic: 'picture', open: () => OS.open('picture', ['assets/wallpaper.jpg', 'green hill.jpg']) },
     ...DATA.photos.map(([f, n]) => ({ n: n + '.jpg', ic: 'picture', open: () => OS.open('picture', [`assets/walls/${f}.jpg`, n]) })),
